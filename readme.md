@@ -6,7 +6,6 @@ Bu proje, makine öğrenimi modelleri kullanarak su seslerini tespit etmek için
 ## Proje Yapısı
 
 ### `project_files/`
-- **aaaa.py**: Yer tutucu script.
 - **best_efficientnet_lite0.pth**: Önceden eğitilmiş model dosyası.
 - **get.py**: Veri alma scripti.
 - **make_mels.py**: Ses verilerini mel spektrogramlarına dönüştürür.
