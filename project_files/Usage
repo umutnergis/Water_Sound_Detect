@@ -1,0 +1,14 @@
+# 0) make a workspace and copy these three files:
+#    best_efficientnet_lite0.pth  make_mels.py  predict.py
+
+python -m venv venv
+source venv/bin/activate               # Windows: venv\Scripts\activate
+pip install torch torchvision timm librosa numpy matplotlib
+
+# 1) Convert a mono (or stereo) WAV to .npy segments
+python make_mels.py --wav my_recording.wav --out tmp_segments
+
+# 2) Classify every segment
+python predict.py --ckpt best_efficientnet_lite0.pth \
+                  --input tmp_segments/*.npy --device cpu
+

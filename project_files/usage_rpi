@@ -1,0 +1,40 @@
+sudo apt update
+pip install torch torchvision timm librosa numpy matplotlib --break-system-packages
+##sudo apt install python3-pip portaudio19-dev python3-dev
+sudo apt install portaudio19-dev python3-dev
+pip3 install pyaudio wave numpy --break-system-packages
+sudo apt install portaudio19-dev python3-pyaudio
+sudo apt install python3-libgpiod gpiod
+
+sudo nano /etc/asound.conf
+
+pcm.!default {
+    type hw
+    card 2
+    device 0
+}
+
+ctl.!default {
+    type hw  
+    card 2
+}
+
+
+pcm.mic {
+    type hw
+    card 2
+    device 0
+}
+
+
+#sudo nano /boot/firmware/config.txt
+dtoverlay=i2s_nmap
+dtparam=i2s=on
+dtoverlay=googlevoicehat-soundcard
+
+
+
+
+#TEST
+arecord -D hw:2,0 -c 2 -r 48000 -f S16_LE -t wav -d 3 test_48k.wav
+cat /proc/asound/card2/pcm0c/info
